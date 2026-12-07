@@ -120,3 +120,20 @@ function App() {
 }
 
 export default App
+
+import { useEffect, useState } from "react";
+
+function App() {
+  const [message, setMessage] = useState("Loading...");
+
+  useEffect(() => {
+    fetch("http://localhost:5000/")
+      .then(res => res.text())
+      .then(data => setMessage(data))
+      .catch(() => setMessage("Backend connection failed"));
+  }, []);
+
+  return <h1>{message}</h1>;
+}
+
+export default App;
